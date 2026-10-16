@@ -1,58 +1,36 @@
 import { escapeHtml } from "../utils/escape.js";
+import { createSectionHeader } from "./sectionHeader.js";
 
-// Inner ring: largest icons (most-used stack), middle: medium, outer: tools/misc
-const RING_CONFIG = [
-  { count: 8,  radius: 115, size: "lg" },
-  { count: 11, radius: 215, size: "md" },
-  { count: 12, radius: 305, size: "sm" },
-];
+function createStackItem(item = {}) {
+  const name   = escapeHtml(item.name ?? "");
+  const style  = item.filter ? ` style="filter:${escapeHtml(item.filter)}"` : "";
+  const logo   = item.logo
+    ? `<img class="stack-logo" src="${escapeHtml(item.logo)}" alt="" loading="lazy"${style} />`
+    : "";
 
-function createStackItem(item, size, angleDeg, radius) {
-  const isObject = typeof item === "object" && item !== null;
-  const name   = escapeHtml(isObject ? item.name   ?? "" : item ?? "");
-  const logo   = escapeHtml(isObject ? item.logo   ?? "" : "");
-  const url    = escapeHtml(isObject ? item.url    ?? "" : "");
-  const filter = isObject && item.filter ? escapeHtml(item.filter) : "";
-
-  const rad = (angleDeg * Math.PI) / 180;
-  const x   = Math.round(radius * Math.cos(rad));
-  const y   = Math.round(radius * Math.sin(rad));
-
-  const imgStyle = filter ? ` style="filter:${filter}"` : "";
-  const media = logo
-    ? `<img class="stack-logo" src="${logo}" alt="${name} logo" loading="lazy" title="${name}"${imgStyle} />`
-    : `<span class="stack-logo-fallback">${name}</span>`;
-
-  const inner = url
-    ? `<a class="stack-logo-link" href="${url}" target="_blank" rel="noopener noreferrer" aria-label="${name}">${media}</a>`
-    : media;
-
-  return `<span class="stack-item-wrapper size-${size}" style="left:calc(50% + ${x}px);top:calc(50% + ${y}px)">${inner}</span>`;
+  return `<li class="stack-chip">${logo}<span>${name}</span></li>`;
 }
 
 export function renderTechStackSection(container, techStackData = {}) {
-  const heading = escapeHtml(techStackData.heading ?? "");
-  const items = Array.isArray(techStackData.items)
-    ? techStackData.items
-    : Array.isArray(techStackData.groups)
-      ? techStackData.groups.flatMap((g) => (Array.isArray(g.items) ? g.items : []))
-      : [];
-
-  let allItems = "";
-  let idx = 0;
-
-  for (const { count, radius, size } of RING_CONFIG) {
-    const ring = items.slice(idx, idx + count);
-    idx += count;
-    ring.forEach((item, i) => {
-      const angle = (360 / ring.length) * i - 90;
-      allItems += createStackItem(item, size, angle, radius);
-    });
-  }
+  const groups = Array.isArray(techStackData.groups)
+    ? techStackData.groups
+    : [{ name: "", items: techStackData.items ?? [] }];
 
   container.innerHTML = `
-    <h1>${heading}</h1>
-    <div class="divider"></div>
-    <div class="stack-collage">${allItems}</div>
+    <div class="container">
+      ${createSectionHeader(techStackData.eyebrow, techStackData.heading)}
+      <div class="stack-grid">
+        ${groups.map((group) => `
+          <div class="stack-group reveal">
+            ${group.name ? `<h3 class="stack-group-title">${escapeHtml(group.name)}</h3>` : ""}
+            <ul class="stack-list">${(group.items ?? []).map(createStackItem).join("")}</ul>
+          </div>`).join("")}
+      </div>
+    </div>
   `;
+
+  // Hide broken CDN logos rather than showing a broken-image glyph.
+  container.querySelectorAll(".stack-logo").forEach((img) => {
+    img.addEventListener("error", () => img.remove(), { once: true });
+  });
 }

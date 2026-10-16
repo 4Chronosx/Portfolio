@@ -1,93 +1,101 @@
 import { renderNavbar } from "../components/navbar.js";
+import { icon } from "../components/icons.js";
 import { escapeHtml } from "../utils/escape.js";
+import { findItem, getImages, loadPortfolioData } from "../utils/data.js";
+import { buildCarousel, initCarousel } from "../utils/carousel.js";
 
-const DATA_PATH = "./src/data/portfolio.json";
-
-function buildImageSection(images, title) {
-  if (!images.length) return "";
-
-  if (images.length === 1) {
-    return `<img src="${escapeHtml(images[0])}" alt="${title}" class="detail-hero-img" />`;
-  }
-
-  const slides = images
-    .map((src) => `
-      <div class="detail-carousel-slide">
-        <img src="${escapeHtml(src)}" alt="${title}" class="detail-carousel-img" loading="lazy" />
-      </div>`)
-    .join("");
-
-  const dots = images
-    .map((_, i) => `<button class="carousel-dot${i === 0 ? " active" : ""}" aria-label="Slide ${i + 1}"></button>`)
-    .join("");
-
-  return `
-    <div class="detail-carousel">
-      <div class="detail-carousel-track-wrapper">
-        <div class="detail-carousel-track">${slides}</div>
-      </div>
-      <button class="carousel-btn detail-carousel-prev" aria-label="Previous">&#8249;</button>
-      <button class="carousel-btn detail-carousel-next" aria-label="Next">&#8250;</button>
-      <div class="carousel-dots">${dots}</div>
+function renderNotFound(container) {
+  container.innerHTML = `
+    <div class="container detail-not-found">
+      <h1>Achievement not found</h1>
+      <p>It may have been moved or removed.</p>
+      <a class="btn btn--primary" href="index.html#wins">${icon("arrowLeft")} Back to wins</a>
     </div>`;
 }
 
-function initDetailCarousel(wrapper) {
-  const track = wrapper.querySelector(".detail-carousel-track");
-  const slides = wrapper.querySelectorAll(".detail-carousel-slide");
-  const dots   = wrapper.querySelectorAll(".carousel-dot");
-  const total  = slides.length;
-  let current  = 0;
+function createFacts(facts = []) {
+  if (!Array.isArray(facts) || !facts.length) return "";
+  return `
+    <dl class="fact-grid">
+      ${facts.map((f) => `<div class="fact-cell"><dt>${escapeHtml(f.label ?? "")}</dt><dd>${escapeHtml(f.value ?? "")}</dd></div>`).join("")}
+    </dl>`;
+}
 
-  function goTo(index) {
-    current = (index + total) % total;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle("active", i === current));
-  }
+function createStory(item) {
+  const paragraphs = Array.isArray(item.story) && item.story.length
+    ? item.story
+    : [item.details ?? item.description ?? ""];
+  return paragraphs.map((p) => `<p class="detail-text">${escapeHtml(p)}</p>`).join("");
+}
 
-  wrapper.querySelector(".detail-carousel-prev").addEventListener("click", () => goTo(current - 1));
-  wrapper.querySelector(".detail-carousel-next").addEventListener("click", () => goTo(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
+function createHighlights(highlights = []) {
+  if (!Array.isArray(highlights) || !highlights.length) return "";
+  return `
+    <h2 class="detail-heading">What I did</h2>
+    <ul class="bullets">${highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`;
+}
+
+function createAside(item, projects = []) {
+  const project = item.project ? projects.find((p) => p.slug === item.project) : null;
+  const links = Array.isArray(item.links) ? item.links : [];
+  if (!project && !links.length) return "";
+
+  return `
+    <aside class="detail-aside">
+      ${project ? `
+        <h2 class="detail-heading">The project</h2>
+        <a class="text-link" href="project.html?id=${encodeURIComponent(project.slug)}">${escapeHtml(project.title ?? "")} case study ${icon("arrowRight")}</a>` : ""}
+      ${links.length ? `
+        <h2 class="detail-heading">Coverage</h2>
+        <ul class="source-list">
+          ${links.map((l) => `<li><a class="source-link" href="${escapeHtml(l.href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(l.label ?? "")} ${icon("external")}</a></li>`).join("")}
+        </ul>` : ""}
+    </aside>`;
 }
 
 async function bootstrap() {
-  const id = parseInt(new URLSearchParams(window.location.search).get("id") ?? "0", 10);
-  const data = await fetch(DATA_PATH, { cache: "no-cache" }).then((r) => r.json());
+  const id   = new URLSearchParams(window.location.search).get("id") ?? "0";
+  const data = await loadPortfolioData();
 
   const navbar = document.querySelector("#navbar");
-  if (navbar) renderNavbar(navbar, data.navbar);
+  if (navbar) renderNavbar(navbar, data.navbar, { brand: data.site?.brand, base: "index.html" });
 
-  const item = data.achievements?.items?.[id];
   const container = document.querySelector("#detail-page");
   if (!container) return;
 
-  if (!item) {
-    container.innerHTML = `<div class="detail-not-found"><p>Achievement not found.</p><a href="index.html">← Back to portfolio</a></div>`;
-    return;
-  }
+  const found = findItem(data.achievements?.items, id);
+  if (!found) return renderNotFound(container);
 
-  document.title = data.site?.title ?? "Portfolio";
+  const { item } = found;
+  const title  = escapeHtml(item.title ?? "");
+  const event  = escapeHtml(item.event ?? "");
+  const images = getImages(item);
 
-  const title   = escapeHtml(item.title ?? "");
-  const event   = escapeHtml(item.event ?? "");
-  const date    = escapeHtml(item.date ?? "");
-  const details = escapeHtml(item.details ?? item.description ?? "");
-  const images  = Array.isArray(item.images) ? item.images.filter(Boolean) : (item.image ? [item.image] : []);
+  document.title = `${item.title} · ${item.event} — ${data.site?.title ?? "Portfolio"}`;
 
   container.innerHTML = `
-    <div class="detail-page">
-      <a href="index.html#achievements-section" class="detail-back">← Back</a>
-      ${buildImageSection(images, title)}
-      <div class="detail-body">
-        <h1 class="detail-title">${title}</h1>
-        <p class="detail-meta">${event} &nbsp;|&nbsp; ${date}</p>
-        <p class="detail-description">${details}</p>
+    <article class="container detail">
+      <a href="index.html#wins" class="back-link">${icon("arrowLeft")} All wins</a>
+      <header class="detail-header">
+        <span class="badge">${title}</span>
+        <h1 class="detail-title">${event}</h1>
+        <p class="detail-tagline">${escapeHtml(item.description ?? item.date ?? "")}</p>
+      </header>
+      ${createFacts(item.facts)}
+      ${buildCarousel(images, `${title}, ${event}`)}
+      <div class="detail-grid">
+        <div class="detail-main">
+          <h2 class="detail-heading">The story</h2>
+          ${createStory(item)}
+          ${createHighlights(item.highlights)}
+        </div>
+        ${createAside(item, data.projects?.items)}
       </div>
-    </div>
+    </article>
   `;
 
-  const carouselEl = container.querySelector(".detail-carousel");
-  if (carouselEl) initDetailCarousel(carouselEl);
+  const carousel = container.querySelector(".carousel");
+  if (carousel) initCarousel(carousel);
 }
 
-bootstrap().catch(console.error);
+bootstrap().catch((error) => console.error("Unable to render achievement.", error));

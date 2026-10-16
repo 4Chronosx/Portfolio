@@ -1,163 +1,622 @@
 {
   "site": {
-    "title": "4Chronosx - Portfolio"
+    "title": "Christian James Bayadog — Software Engineer",
+    "brand": "CB",
+    "footer": "Designed & built by Christian James Bayadog"
   },
   "navbar": [
     {
-      "label": "About",
-      "href": "#welcome-section"
-    },
-    {
       "label": "Work",
-      "href": "#projects"
+      "href": "#work"
     },
     {
-      "label": "Stack",
-      "href": "#tech-stack-section"
+      "label": "Experience",
+      "href": "#experience"
     },
     {
       "label": "Wins",
-      "href": "#achievements-section"
+      "href": "#wins"
+    },
+    {
+      "label": "Stack",
+      "href": "#stack"
     },
     {
       "label": "Contact",
-      "href": "#contact-section"
+      "href": "#contact"
     }
   ],
   "welcome": {
-    "heading": "Hi, I am Christian",
-    "subheading": "A web Developer"
+    "status": "Open to opportunities · Cebu, PH — open to relocation",
+    "eyebrow": "Hi, I'm",
+    "heading": "Christian James Bayadog",
+    "role": "Software Engineer · CS @ UP Cebu",
+    "pitch": "I build full-stack products end to end — from multi-tenant ERPs and on-device computer vision to AI-driven flood resilience tools.",
+    "resume": "",
+    "ctas": [
+      {
+        "label": "View my work",
+        "href": "#work",
+        "variant": "primary"
+      },
+      {
+        "label": "Get in touch",
+        "href": "#contact",
+        "variant": "ghost"
+      }
+    ],
+    "stats": [
+      {
+        "value": "#1",
+        "label": "PJDSC 2025 national champion"
+      },
+      {
+        "value": "2",
+        "label": "Engineering internships"
+      },
+      {
+        "value": "1.28",
+        "label": "GWA · DOST-SEI Scholar"
+      }
+    ]
   },
   "projects": {
-    "heading": "These are some of my projects",
-    "showAll": {
-      "label": "Show All",
-      "href": "#projects"
-    },
+    "eyebrow": "Selected work",
+    "heading": "Things I've built",
     "items": [
       {
-        "title": "NextStop",
-        "demolink": "https://next-stop-chi.vercel.app/",
-        "github": "https://github.com/4Chronosx/NextStop",
-        "images": ["src/assets/projects/nextstop/0.png", "src/assets/projects/nextstop/1.png", "src/assets/projects/nextstop/2.png", "src/assets/projects/nextstop/3.png"],
-        "description": "An AI-powered travel planning web application that generates personalized itineraries based on user preferences, trip duration, and budget constraints. Developed a fully responsive frontend using React and Next.js, emphasizing performance and clean UI/UX design. Integrated the OpenAI API to build a context-aware chatbot capable of dynamic itinerary generation and natural language interaction. Implemented structured prompt handling and response parsing to ensure relevant, high-quality recommendations.",
-        "tech": ["React", "Next.js", "TypeScript", "OpenAI API", "Tailwind CSS"]
+        "slug": "pulser",
+        "title": "Pulser",
+        "tagline": "A multi-tenant ERP for small Philippine businesses.",
+        "badge": "Personal Project",
+        "demolink": "https://pulsercloud.com",
+        "github": "",
+        "githubNote": "Private repository",
+        "images": [
+          "src/assets/projects/pulser/0.png",
+          "src/assets/projects/pulser/1.webp",
+          "src/assets/projects/pulser/2.webp",
+          "src/assets/projects/pulser/3.webp",
+          "src/assets/projects/pulser/4.webp",
+          "src/assets/projects/pulser/5.webp"
+        ],
+        "mobileImages": [
+          "src/assets/projects/pulser/6.webp"
+        ],
+        "description": "A multi-tenant ERP that pairs a web operations console with a mobile employee portal on a shared Supabase backend, unifying sales, purchasing, inventory, accounting, HR, payroll, and approvals for small Philippine businesses.",
+        "highlights": [
+          "Built a web operations console and a mobile employee portal on a shared Supabase backend.",
+          "Unified sales, purchasing, inventory, accounting, HR, payroll, and approvals in one system.",
+          "Designed the system architecture and role-based access control across tenants.",
+          "Integrated agentic workflows and applied test-driven development with CI/CD cloud deployment."
+        ],
+        "tech": [
+          "Next.js",
+          "React Native",
+          "Supabase",
+          "PostgreSQL"
+        ]
       },
       {
+        "slug": "reefsight",
+        "title": "ReefSight",
+        "tagline": "On-device coral bleaching detection from underwater survey video.",
+        "badge": "BPI-DOST Finalist",
+        "demolink": "https://drive.google.com/file/d/1wlkaFXWPLkjP5e_XMKncrV1UIHVRCIQP/view?usp=sharing",
+        "demoLabel": "Demo video",
+        "github": "https://github.com/4Chronosx/reefsight-v2",
+        "device": "mobile",
+        "images": [
+          "src/assets/projects/reefsight/0.jpg",
+          "src/assets/projects/reefsight/1.jpg",
+          "src/assets/projects/reefsight/2.jpg",
+          "src/assets/projects/reefsight/3.jpg",
+          "src/assets/projects/reefsight/4.jpg",
+          "src/assets/projects/reefsight/5.jpg",
+          "src/assets/projects/reefsight/6.jpg",
+          "src/assets/projects/reefsight/7.jpg"
+        ],
+        "description": "An offline-first mobile app that runs a YOLOv8 Nano model on-device to classify coral colonies as healthy or bleached from underwater survey video — no internet connection required.",
+        "highlights": [
+          "Runs a YOLOv8 Nano model fully on-device to classify coral colonies as healthy or bleached.",
+          "Implemented multi-object tracking to produce colony-level census data.",
+          "Generates GPS-referenced heatmaps and CSV exports for reef researchers.",
+          "Piloted at reef sites in Cebu."
+        ],
+        "tech": [
+          "Flutter",
+          "YOLOv8",
+          "Python"
+        ]
+      },
+      {
+        "slug": "drain",
         "title": "drAIn",
+        "tagline": "AI-driven urban drainage modeling for flood resilience.",
+        "badge": "PJDSC 2025 Champion",
         "demolink": "https://ai-drain.vercel.app/",
         "github": "https://github.com/kiloumanjaro/drAIn",
-        "images": ["src/assets/projects/drain/0.png", "src/assets/projects/drain/1.png", "src/assets/projects/drain/2.png", "src/assets/projects/drain/3.png", "src/assets/projects/drain/4.png"],
-        "description": "A data science and AI-driven platform for urban drainage modeling and flood resilience optimization. Engineered the backend simulation system using Next.js, enabling the processing of geospatial datasets and real-world environmental inputs. Contributed to the machine learning pipeline for predictive analytics, helping forecast drainage performance under varying conditions. Designed system components to support scalability, modular computation, and integration with visualization layers.",
-        "tech": ["Next.js", "Node.js", "Python", "Machine Learning", "GIS", "Data Analytics"]
-      },
-      {
-        "title": "Geopoint",
-        "demolink": "https://geopoint-frontend.vercel.app/",
-        "github": "https://github.com/4Chronosx/Geopoint-Frontend",
-        "images": ["src/assets/projects/geopoint/0.png", "src/assets/projects/geopoint/1.png"],
-        "description": "A full-stack IP geolocation platform that provides real-time IP tracking, visualization, and history management. Built a React-based frontend with interactive map integration and dynamic UI updates. Developed a RESTful backend using Node.js and Express to handle authentication, session management, and full CRUD operations on user data. Integrated third-party geolocation APIs for accurate IP lookup and implemented features such as input validation, multi-select history deletion, and persistent user activity logs.",
-        "tech": ["React", "Node.js", "Express", "Supabase", "REST API", "Geolocation API"]
-      },
-      {
-        "title": "Stasis",
-        "demolink": "",
-        "github": "https://github.com/kiloumanjaro/stasisv1",
-        "images": ["src/assets/projects/stasis/0.png", "src/assets/projects/stasis/1.png", "src/assets/projects/stasis/2.png", "src/assets/projects/stasis/3.png", "src/assets/projects/stasis/4.png", "src/assets/projects/stasis/5.png"],
-        "description": "An AI-powered, emotion-aware learning platform designed to enhance student productivity and well-being. Contributed to the integration of real-time facial emotion detection using face-api.js, enabling the system to adapt content and feedback based on user emotional states. Worked on incorporating computer vision models into a web-based application, ensuring efficient processing and responsiveness. Focused on bridging AI capabilities with user-centric design for personalized learning experiences.",
-        "tech": ["Next.js", "JavaScript", "face-api.js", "Computer Vision", "AI"]
-      },
-      {
-        "title": "Todolist",
-        "demolink": "https://mytodolist-aac6.onrender.com/",
-        "github": "https://github.com/4Chronosx/Todolist",
         "images": [
-          "src/assets/projects/todolist/0.png",
-          "src/assets/projects/todolist/1.png"
+          "src/assets/projects/drain/0.png",
+          "src/assets/projects/drain/1.png",
+          "src/assets/projects/drain/2.png",
+          "src/assets/projects/drain/3.png",
+          "src/assets/projects/drain/4.png"
         ],
-        "description": "Developed a full-stack task tracking web application using Blazor and ASP.NET Core Minimal APIs, implementing end-to-end CRUD operations, search and filtering, theme toggling, and seamless API integration backed by an in-memory EF Core database.",
-        "tech": ["Blazor", "ASP.NET Core", "Minimal APIs", "Entity Framework Core", "C#"]
+        "description": "A data science and AI-driven platform for urban drainage modeling and flood resilience optimization, built for the Philippine Junior Data Science Challenge 2025 — where it won first place.",
+        "highlights": [
+          "Engineered the backend simulation engine for urban drainage modeling.",
+          "Integrated geospatial datasets and real-world environmental inputs to support flood resilience analysis.",
+          "Implemented key components of the machine learning pipeline for drainage performance forecasting.",
+          "Designed modular components to integrate with the visualization layer."
+        ],
+        "tech": [
+          "Next.js",
+          "Supabase",
+          "Python",
+          "Machine Learning",
+          "GIS"
+        ]
+      },
+      {
+        "slug": "nextstop",
+        "title": "NextStop",
+        "tagline": "An AI travel planner that builds itineraries around your budget.",
+        "badge": "Coursework",
+        "demolink": "https://next-stop-chi.vercel.app/",
+        "github": "https://github.com/4Chronosx/NextStop",
+        "images": [
+          "src/assets/projects/nextstop/0.png",
+          "src/assets/projects/nextstop/1.png",
+          "src/assets/projects/nextstop/2.png",
+          "src/assets/projects/nextstop/3.png"
+        ],
+        "description": "An AI-powered travel planning web app that generates personalized itineraries based on user preferences, trip duration, and budget constraints.",
+        "highlights": [
+          "Built a fully responsive frontend with React and Next.js, focused on performance and clean UI.",
+          "Integrated the OpenAI API to power a context-aware chatbot for dynamic itinerary generation.",
+          "Implemented structured prompt handling and response parsing for relevant, high-quality recommendations."
+        ],
+        "tech": [
+          "React",
+          "Next.js",
+          "TypeScript",
+          "OpenAI API",
+          "Tailwind CSS"
+        ]
+      }
+    ]
+  },
+  "experience": {
+    "eyebrow": "Experience",
+    "heading": "Where I've worked",
+    "items": [
+      {
+        "company": "Fullscale Teams PH Inc.",
+        "role": "Software Engineer Intern",
+        "location": "Remote",
+        "period": "Jun 2026 – Aug 2026",
+        "highlights": [
+          "Owned full-stack delivery of a Frictionless Monthly Client Feedback feature, letting clients rate their team and members directly from an email.",
+          "Built the client-facing frontend for the Pulse Survey Management feature, partnering closely with stakeholders to scope both features.",
+          "Applied feature architecture and AI-assisted development practices across the sprint cycle."
+        ],
+        "tech": [
+          "PHP Laravel",
+          "Vue.js"
+        ]
+      },
+      {
+        "company": "Bayoa Analytics",
+        "role": "Student Intern",
+        "location": "Cebu City",
+        "period": "Oct 2024 – Dec 2024",
+        "highlights": [
+          "Built and enhanced the frontend of a web application with the development team, focusing on performance and scalability."
+        ],
+        "tech": [
+          "TypeScript",
+          "Next.js"
+        ]
+      }
+    ]
+  },
+  "education": {
+    "school": "University of the Philippines Cebu",
+    "degree": "BS Computer Science",
+    "period": "Expected July 2027",
+    "highlights": [
+      "GWA 1.2753 — Magna Cum Laude standing",
+      "University Scholar / President's Lister (2023 – 2025)",
+      "DOST-SEI Undergraduate Scholarship Grantee"
+    ]
+  },
+  "leadership": {
+    "heading": "Leadership",
+    "items": [
+      {
+        "role": "Treasurer",
+        "org": "DOST Scholars Association & UP CS Guild",
+        "period": "2024 – 2026"
+      },
+      {
+        "role": "Project Head",
+        "org": "Project Panaad Komsai 3.0",
+        "period": "Feb 2025"
+      }
+    ]
+  },
+  "achievements": {
+    "eyebrow": "Wins",
+    "heading": "Hackathons & awards",
+    "items": [
+      {
+        "slug": "pjdsc-2025",
+        "title": "Champion",
+        "event": "Philippine Junior Data Science Challenge",
+        "date": "2025",
+        "images": [
+          "src/assets/achievements/pjdsc/1.jpg",
+          "src/assets/achievements/pjdsc/2.png",
+          "src/assets/achievements/pjdsc/3.png",
+          "src/assets/achievements/pjdsc/4.png"
+        ],
+        "description": "Built drAIn, an AI-powered urban drainage modeling system for flood resilience, under the theme “Atmospheric Resilience.”",
+        "details": "Won 1st place in a national-level data science competition centered on “Atmospheric Resilience.” Collaborated in a team to design and implement a full-stack solution integrating geospatial data and machine learning models to simulate and predict drainage system performance. Contributed to backend engineering and the predictive analytics pipeline, enabling data-driven decision-making for flood risk mitigation. Evaluated on innovation, technical complexity, real-world applicability, and presentation.",
+        "project": "drain",
+        "facts": [
+          {
+            "label": "Organizer",
+            "value": "UP Data Science Society"
+          },
+          {
+            "label": "Theme",
+            "value": "Atmospheric Resilience"
+          },
+          {
+            "label": "Team",
+            "value": "Team 2Ls, UP Cebu Dept. of Computer Science"
+          },
+          {
+            "label": "Project",
+            "value": "drAIn: Where AI Meets the Flow"
+          },
+          {
+            "label": "Timeline",
+            "value": "Sept – Dec 2025"
+          },
+          {
+            "label": "Result",
+            "value": "National Champion"
+          }
+        ],
+        "story": [
+          "The Philippine Junior Data Science Challenge is the UP Data Science Society’s annual nationwide data science competition for senior high school and undergraduate students. The 2025 edition challenged teams to tackle “Atmospheric Resilience.”",
+          "Our team, 2Ls from the UP Cebu Department of Computer Science, built drAIn: Where AI Meets the Flow — an AI-driven system that predicts and optimizes urban drainage performance to support flood-risk decisions — and won the national championship, keeping the title at UP Cebu after a UP Cebu team won the 2024 edition.",
+          "After the competition, drAIn was showcased at the UP Cebu CENVI booth during the Cebu Climate Action Summit 2026 (April 22–23, 2026, Radisson Blu Hotel Cebu) alongside other climate-smart projects from the university."
+        ],
+        "highlights": [
+          "Built the backend simulation engine for urban drainage modeling.",
+          "Integrated geospatial datasets with machine learning models to simulate and predict drainage system performance.",
+          "Contributed to the predictive analytics pipeline that supports data-driven flood-risk mitigation.",
+          "Judged on innovation, technical complexity, real-world applicability, and presentation."
+        ],
+        "links": [
+          {
+            "label": "UP Cebu: drAIn at the Cebu Climate Action Summit 2026",
+            "href": "https://www.upcebu.edu.ph/2026/04/30/up-cebu-cenvi-forwards-climate-smart-solutions-at-cebu-climate-action-summit-2026/"
+          },
+          {
+            "label": "Philippine Junior Data Science Challenge on Facebook",
+            "href": "https://www.facebook.com/pjdsc.updssoc/"
+          }
+        ]
+      },
+      {
+        "slug": "philtech-2026",
+        "title": "First Runner-Up",
+        "event": "Philtech AI for U Innovathon",
+        "date": "2026",
+        "images": [
+          "src/assets/achievements/philtech/1.jpg",
+          "src/assets/achievements/philtech/2.png",
+          "src/assets/achievements/philtech/3.png",
+          "src/assets/achievements/philtech/4.png"
+        ],
+        "description": "Prototyped an AI-driven solution to a real-world challenge in a multi-day innovation hackathon.",
+        "details": "Secured 2nd place in a competitive, multi-day innovation hackathon held in Bonifacio Global City. Worked in a cross-functional team to conceptualize, design, and prototype a technology-driven solution under time constraints. Focused on integrating AI capabilities into a scalable application while maintaining usability and practical relevance. Judged on creativity, execution, teamwork, and presentation quality.",
+        "facts": [
+          {
+            "label": "Organizer",
+            "value": "Philtech Inc., Albertsons Companies’ global capability center in the Philippines"
+          },
+          {
+            "label": "Venue",
+            "value": "Bonifacio Global City, Taguig"
+          },
+          {
+            "label": "Field",
+            "value": "Student teams from 11 partner universities across Metro Manila and the Visayas"
+          },
+          {
+            "label": "Format",
+            "value": "Under 24 hours to brainstorm, design, and prototype, then pitch"
+          },
+          {
+            "label": "Focus",
+            "value": "AI-powered solutions to local, social-impact problems"
+          },
+          {
+            "label": "Result",
+            "value": "First Runner-Up"
+          }
+        ],
+        "story": [
+          "Philtech’s inaugural InnovaThon brought together student teams from eleven partner universities across Metro Manila and the Visayas to build AI-powered solutions for locally relevant problems with social impact.",
+          "Teams had less than 24 hours to go from problem to working prototype before pitching to the judges. Representing UP Cebu, our team secured First Runner-Up."
+        ],
+        "highlights": [
+          "Worked in a cross-functional team to conceptualize, design, and prototype a solution under tight time constraints.",
+          "Focused on integrating AI capabilities into a scalable application while keeping it usable and practical.",
+          "Judged on creativity, execution, teamwork, and presentation quality."
+        ],
+        "links": [
+          {
+            "label": "Philtech on Facebook",
+            "href": "https://www.facebook.com/philtechph/"
+          }
+        ]
+      },
+      {
+        "slug": "innovate-cebu",
+        "title": "Finalist",
+        "event": "Innovate Cebu (Visayan Electric & Aboitiz Corp.)",
+        "date": "2025 – 2026",
+        "images": [
+          "src/assets/achievements/innovatecebu/innovatecebu-1.jpg",
+          "src/assets/achievements/innovatecebu/innovatecebu-2.jpg"
+        ],
+        "description": "Selected as a finalist in Innovate Cebu, an innovation challenge run by Visayan Electric and Aboitiz Corp.",
+        "details": "Reached the finals of Innovate Cebu, a months-long innovation challenge organized by Visayan Electric and Aboitiz Corp. (October 2025 – March 2026).",
+        "facts": [
+          {
+            "label": "Organizers",
+            "value": "Visayan Electric with Aboitiz Foundation, Inc. and InnovationForce"
+          },
+          {
+            "label": "Launched",
+            "value": "October 16, 2025"
+          },
+          {
+            "label": "Final pitches",
+            "value": "April 7–8, 2026"
+          },
+          {
+            "label": "Categories",
+            "value": "Student and Professional"
+          },
+          {
+            "label": "Focus areas",
+            "value": "Food security, disaster response, power reliability"
+          },
+          {
+            "label": "Result",
+            "value": "Finalist"
+          }
+        ],
+        "story": [
+          "Innovate Cebu: Ideas That Empower is an innovation challenge launched by Visayan Electric with Aboitiz Foundation, Inc. and InnovationForce. It asks students and young professionals to design practical, scalable solutions to Cebu’s real-world problems, from flooding and traffic to food security, disaster response, and power reliability.",
+          "Over six months, finalists developed their ideas with mentors from Cebu Pacific Air, Globe Telecom, and Philippine Airlines, and tested prototypes in a sandbox within utility and agricultural systems. Final pitches on April 7–8, 2026 were judged by representatives of DICT and DTI and leaders of the Mandaue and Talisay City chambers of commerce and industry."
+        ],
+        "highlights": [
+          "Reached the finals of a months-long, province-wide innovation challenge.",
+          "Developed and pitched our solution with mentorship from industry partners."
+        ],
+        "links": [
+          {
+            "label": "Visayan Electric: Innovate Cebu",
+            "href": "https://www.visayanelectric.com/innovatecebu"
+          },
+          {
+            "label": "BusinessMirror: Innovate Cebu winners",
+            "href": "https://businessmirror.com.ph/2026/05/18/cebus-brightest-take-center-stage-student-ai-disease-detectors-iot-power-monitors-win-big-at-innovate-cebu/"
+          },
+          {
+            "label": "SunStar: Visayan Electric launches Innovate Cebu",
+            "href": "https://www.sunstar.com.ph/cebu/visayan-electric-launches-innovate-cebu-to-spark-homegrown-solutions"
+          }
+        ]
       }
     ]
   },
   "techStack": {
-    "heading": "Tech Stack",
-    "items": [
-      { "name": "React",        "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-      { "name": "Next.js",      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg", "filter": "brightness(0) invert(1)" },
-      { "name": "TypeScript",   "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg" },
-      { "name": "JavaScript",   "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-      { "name": "Tailwind CSS", "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg" },
-      { "name": "HTML/CSS",     "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
-      { "name": "Flutter",      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" },
-      { "name": "Dart",         "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" },
-      { "name": "Node.js",      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-      { "name": "Express",      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg", "filter": "brightness(0) invert(1)" },
-      { "name": "FastAPI",      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
-      { "name": ".NET",         "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg" },
-      { "name": "Python",       "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-      { "name": "C#",           "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" },
-      { "name": "C",            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" },
-      { "name": "C++",          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" },
-      { "name": "Supabase",     "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg" },
-      { "name": "Prisma",       "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg", "filter": "brightness(0) invert(1)" },
-      { "name": "SQL Server",   "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" },
-      { "name": "PostgreSQL",   "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
-      { "name": "Git",          "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-      { "name": "GitHub",       "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg", "filter": "brightness(0) invert(1)" },
-      { "name": "Docker",       "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" },
-      { "name": "Jira",         "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg" },
-      { "name": "VS Code",      "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
-      { "name": "Vercel",       "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg", "filter": "brightness(0) invert(1)" },
-      { "name": "Google OAuth", "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg" }
-    ]
-  },
-  "achievements": {
-    "heading": "Achievements",
-    "subheading": "Hackathon wins, awards, and highlights.",
-    "items": [
+    "eyebrow": "Toolbox",
+    "heading": "Tech stack",
+    "groups": [
       {
-        "title": "Champion",
-        "event": "Philippine Junior Data Science Challenge",
-        "date": "2025",
-        "images": ["src/assets/achievements/pjdsc/1.jpg", "src/assets/achievements/pjdsc/2.png", "src/assets/achievements/pjdsc/3.png", "src/assets/achievements/pjdsc/4.png"],
-        "description": "Developed an AI-powered urban drainage modeling system focused on flood resilience and environmental sustainability.",
-        "details": "Won 1st place in a national-level data science competition centered on “Atmospheric Resilience.” Collaborated in a team to design and implement a full-stack solution integrating geospatial data and machine learning models to simulate and predict drainage system performance. Contributed to backend engineering and predictive analytics pipeline, enabling data-driven decision-making for flood risk mitigation. Evaluated based on innovation, technical complexity, real-world applicability, and presentation."
+        "name": "Languages",
+        "items": [
+          {
+            "name": "TypeScript",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg"
+          },
+          {
+            "name": "JavaScript",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg"
+          },
+          {
+            "name": "Python",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg"
+          },
+          {
+            "name": "C#",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg"
+          },
+          {
+            "name": "C / C++",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg"
+          },
+          {
+            "name": "Dart",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg"
+          },
+          {
+            "name": "PHP",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg"
+          },
+          {
+            "name": "SQL",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuresqldatabase/azuresqldatabase-original.svg"
+          },
+          {
+            "name": "HTML/CSS",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg"
+          }
+        ]
       },
       {
-        "title": "First Runner-Up",
-        "event": "Philtech AI for U Innovathon",
-        "date": "2026",
-        "images": ["src/assets/achievements/philtech/1.jpg", "src/assets/achievements/philtech/2.png", "src/assets/achievements/philtech/3.png", "src/assets/achievements/philtech/4.png"],
-        "description": "Developed an AI-driven solution addressing real-world challenges through rapid prototyping and collaborative innovation.",
-        "details": "Secured 2nd place in a competitive, multi-day innovation hackathon held in Bonifacio Global City. Worked in a cross-functional team to conceptualize, design, and prototype a technology-driven solution under time constraints. Focused on integrating AI capabilities into a scalable application while maintaining usability and practical relevance. Judged on creativity, execution, teamwork, and presentation quality."
+        "name": "Frameworks",
+        "items": [
+          {
+            "name": "React",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+          },
+          {
+            "name": "Next.js",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
+            "filter": "invert(1)"
+          },
+          {
+            "name": "React Native",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg"
+          },
+          {
+            "name": "Vue.js",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg"
+          },
+          {
+            "name": "Laravel",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg"
+          },
+          {
+            "name": "Flutter",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg"
+          },
+          {
+            "name": "Node.js",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
+          },
+          {
+            "name": "Express",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/express/express-original.svg",
+            "filter": "brightness(0) invert(1)"
+          },
+          {
+            "name": "FastAPI",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg"
+          },
+          {
+            "name": "ASP.NET Core",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dotnetcore/dotnetcore-original.svg"
+          },
+          {
+            "name": "Blazor",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/blazor/blazor-original.svg"
+          },
+          {
+            "name": "Tailwind CSS",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tailwindcss/tailwindcss-original.svg"
+          },
+          {
+            "name": "YOLOv8"
+          }
+        ]
+      },
+      {
+        "name": "Data & Backend",
+        "items": [
+          {
+            "name": "Supabase",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg"
+          },
+          {
+            "name": "PostgreSQL",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg"
+          },
+          {
+            "name": "SQL Server",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg"
+          },
+          {
+            "name": "Prisma",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/prisma/prisma-original.svg",
+            "filter": "brightness(0) invert(1)"
+          }
+        ]
+      },
+      {
+        "name": "Cloud & DevOps",
+        "items": [
+          {
+            "name": "AWS",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg",
+            "filter": "brightness(0) invert(1)"
+          },
+          {
+            "name": "Docker",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg"
+          },
+          {
+            "name": "Vercel",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vercel/vercel-original.svg",
+            "filter": "brightness(0) invert(1)"
+          },
+          {
+            "name": "Cloudflare",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cloudflare/cloudflare-original.svg"
+          },
+          {
+            "name": "Git",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg"
+          },
+          {
+            "name": "GitHub",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg",
+            "filter": "brightness(0) invert(1)"
+          },
+          {
+            "name": "Jira",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/jira/jira-original.svg"
+          },
+          {
+            "name": "Google Colab",
+            "logo": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecolab/googlecolab-original.svg"
+          }
+        ]
       }
     ]
   },
   "contact": {
-    "heading": "Let's work together",
-    "subheading": "How do you like your coffee?",
+    "eyebrow": "Contact",
+    "heading": "Let's build something together.",
+    "subheading": "I'm open to internships, part-time, and new-grad software engineering roles. My inbox is always open.",
+    "email": "christianjamezz5@gmail.com",
     "links": [
-      
       {
         "label": "GitHub",
         "href": "https://github.com/4Chronosx",
-        "iconClass": "fa-github",
-        "containerClass": "git"
+        "icon": "github"
       },
       {
-        "label": " Linked in",
+        "label": "LinkedIn",
         "href": "https://www.linkedin.com/in/christian-bayadog-a967ab314/",
-        "iconClass": "fa-linkedin",
-        "containerClass": "ig"
+        "icon": "linkedin"
       },
       {
         "label": "Email",
         "href": "mailto:christianjamezz5@gmail.com",
-        "iconClass": "fa-envelope",
-        "containerClass": "mail"
+        "icon": "mail"
       }
-      
     ]
   }
 }

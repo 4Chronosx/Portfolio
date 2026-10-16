@@ -1,21 +1,12 @@
-import { renderNavbar } from "./components/navbar.js";
+import { renderNavbar, trackActiveSection } from "./components/navbar.js";
 import { renderWelcomeSection } from "./components/welcome.js";
 import { renderProjectsSection } from "./components/projects.js";
-import { renderTechStackSection } from "./components/techStack.js";
+import { renderExperienceSection } from "./components/experience.js";
 import { renderAchievementsSection } from "./components/achievements.js";
-import { renderContactSection } from "./components/contact.js";
-
-const DATA_PATH = "./src/data/portfolio.json";
-
-async function loadPortfolioData() {
-  const response = await fetch(DATA_PATH, { cache: "no-cache" });
-
-  if (!response.ok) {
-    throw new Error(`Failed to load portfolio data: ${response.status}`);
-  }
-
-  return response.json();
-}
+import { renderTechStackSection } from "./components/techStack.js";
+import { renderContactSection, renderFooter } from "./components/contact.js";
+import { loadPortfolioData } from "./utils/data.js";
+import { initReveal } from "./utils/reveal.js";
 
 function getRequiredElement(selector) {
   const element = document.querySelector(selector);
@@ -33,24 +24,29 @@ function renderPortfolio(data) {
   }
 
   const navbar = getRequiredElement("#navbar");
-  const welcomeSection = getRequiredElement("#welcome-section");
-  const projectsSection = getRequiredElement("#projects");
-  const techStackSection = getRequiredElement("#tech-stack-section");
-  const achievementsSection = getRequiredElement("#achievements-section");
-  const contactSection = getRequiredElement("#contact-section");
 
-  renderNavbar(navbar, data.navbar);
-  renderWelcomeSection(welcomeSection, data.welcome);
-  renderProjectsSection(projectsSection, data.projects);
-  renderTechStackSection(techStackSection, data.techStack);
-  renderAchievementsSection(achievementsSection, data.achievements);
-  renderContactSection(contactSection, data.contact);
+  renderNavbar(navbar, data.navbar, { brand: data.site?.brand });
+  renderWelcomeSection(getRequiredElement("#about"), data.welcome);
+  renderProjectsSection(getRequiredElement("#work"), data.projects);
+  renderExperienceSection(getRequiredElement("#experience"), data);
+  renderAchievementsSection(getRequiredElement("#wins"), data.achievements);
+  renderTechStackSection(getRequiredElement("#stack"), data.techStack);
+  renderContactSection(getRequiredElement("#contact"), data.contact);
+  renderFooter(getRequiredElement("#footer"), data.site);
+
+  trackActiveSection(navbar);
+  initReveal();
 }
 
 async function bootstrap() {
   try {
     const portfolioData = await loadPortfolioData();
     renderPortfolio(portfolioData);
+
+    // Content renders after load, so re-apply any #hash from the URL.
+    if (location.hash) {
+      document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+    }
   } catch (error) {
     console.error("Unable to render portfolio from JSON data.", error);
   }

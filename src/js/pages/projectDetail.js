@@ -1,107 +1,109 @@
 import { renderNavbar } from "../components/navbar.js";
+import { icon } from "../components/icons.js";
+import { createChips } from "../components/sectionHeader.js";
+import { createProjectMedia } from "../components/projects.js";
 import { escapeHtml } from "../utils/escape.js";
+import { findItem, getImages, getNeighbors, loadPortfolioData } from "../utils/data.js";
+import { buildCarousel, buildPhoneGallery, initCarousel } from "../utils/carousel.js";
 
-const DATA_PATH = "./src/data/portfolio.json";
-
-function buildImageSection(images, title) {
-  if (!images.length) return "";
-
-  if (images.length === 1) {
-    return `<img src="${escapeHtml(images[0])}" alt="${title}" class="detail-hero-img" />`;
+function createActionLink(href, label, iconName, variant, fallback) {
+  if (!href) {
+    return `<span class="btn btn--ghost is-disabled" aria-disabled="true">${icon(iconName)} ${fallback}</span>`;
   }
+  return `<a class="btn ${variant}" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${icon(iconName)} ${label}</a>`;
+}
 
-  const slides = images
-    .map((src) => `
-      <div class="detail-carousel-slide">
-        <img src="${escapeHtml(src)}" alt="${title}" class="detail-carousel-img" loading="lazy" />
-      </div>`)
-    .join("");
+function createPager(items, index) {
+  const { prev, next } = getNeighbors(items, index);
+  if (!prev || !next) return "";
 
-  const dots = images
-    .map((_, i) => `<button class="carousel-dot${i === 0 ? " active" : ""}" aria-label="Slide ${i + 1}"></button>`)
-    .join("");
+  const link = (item, dir) => `
+    <a class="pager-link pager-link--${dir}" href="project.html?id=${encodeURIComponent(item.slug)}">
+      <span class="pager-label">${dir === "prev" ? `${icon("arrowLeft")} Previous` : `Next ${icon("arrowRight")}`}</span>
+      <span class="pager-title">${escapeHtml(item.title ?? "")}</span>
+    </a>`;
 
-  return `
-    <div class="detail-carousel">
-      <div class="detail-carousel-track-wrapper">
-        <div class="detail-carousel-track">${slides}</div>
-      </div>
-      <button class="carousel-btn detail-carousel-prev" aria-label="Previous">&#8249;</button>
-      <button class="carousel-btn detail-carousel-next" aria-label="Next">&#8250;</button>
-      <div class="carousel-dots">${dots}</div>
+  return `<nav class="pager" aria-label="More projects">${link(prev, "prev")}${link(next, "next")}</nav>`;
+}
+
+function renderNotFound(container) {
+  container.innerHTML = `
+    <div class="container detail-not-found">
+      <h1>Project not found</h1>
+      <p>It may have been moved or removed.</p>
+      <a class="btn btn--primary" href="index.html#work">${icon("arrowLeft")} Back to projects</a>
     </div>`;
 }
 
-function initDetailCarousel(wrapper) {
-  const track = wrapper.querySelector(".detail-carousel-track");
-  const slides = wrapper.querySelectorAll(".detail-carousel-slide");
-  const dots   = wrapper.querySelectorAll(".carousel-dot");
-  const total  = slides.length;
-  let current  = 0;
-
-  function goTo(index) {
-    current = (index + total) % total;
-    track.style.transform = `translateX(-${current * 100}%)`;
-    dots.forEach((d, i) => d.classList.toggle("active", i === current));
-  }
-
-  wrapper.querySelector(".detail-carousel-prev").addEventListener("click", () => goTo(current - 1));
-  wrapper.querySelector(".detail-carousel-next").addEventListener("click", () => goTo(current + 1));
-  dots.forEach((dot, i) => dot.addEventListener("click", () => goTo(i)));
-}
-
 async function bootstrap() {
-  const id = parseInt(new URLSearchParams(window.location.search).get("id") ?? "0", 10);
-  const data = await fetch(DATA_PATH, { cache: "no-cache" }).then((r) => r.json());
+  const id   = new URLSearchParams(window.location.search).get("id") ?? "0";
+  const data = await loadPortfolioData();
 
   const navbar = document.querySelector("#navbar");
-  if (navbar) renderNavbar(navbar, data.navbar);
+  if (navbar) renderNavbar(navbar, data.navbar, { brand: data.site?.brand, base: "index.html" });
 
-  const item = data.projects?.items?.[id];
   const container = document.querySelector("#detail-page");
   if (!container) return;
 
-  if (!item) {
-    container.innerHTML = `<div class="detail-not-found"><p>Project not found.</p><a href="index.html">← Back to portfolio</a></div>`;
-    return;
-  }
+  const items = data.projects?.items ?? [];
+  const found = findItem(items, id);
+  if (!found) return renderNotFound(container);
 
-  document.title = data.site?.title ?? "Portfolio";
-
-  const title       = escapeHtml(item.title ?? "");
-  const projectImages = Array.isArray(item.images) ? item.images.filter(Boolean) : (item.image ? [item.image] : []);
-  const images      = projectImages.slice(1);
-  const description = escapeHtml(item.description ?? "");
-  const href        = escapeHtml(item.demolink ?? "");
-  const github      = escapeHtml(item.github ?? "");
-  const tech        = Array.isArray(item.tech) ? item.tech.map(escapeHtml) : [];
-
-  const techHtml = tech.length
-    ? `<div class="detail-tech">${tech.map((t) => `<span class="tech-tag">${t}</span>`).join("")}</div>`
+  const { item, index } = found;
+  const title  = escapeHtml(item.title ?? "");
+  const images = getImages(item);
+  // images[0] is the card thumbnail; the gallery shows the rest when there are more.
+  const gallery = images.length > 1 ? images.slice(1) : images;
+  const media = item.device === "mobile" && images.length
+    ? buildPhoneGallery(images, title)
+    : gallery.length ? buildCarousel(gallery, title) : `<div class="media-frame">${createProjectMedia(item, title)}</div>`;
+  // Extra phone screenshots for projects whose main gallery is desktop.
+  const mobileImages = Array.isArray(item.mobileImages) ? item.mobileImages.filter(Boolean) : [];
+  const mobileMedia = mobileImages.length
+    ? `<section class="detail-mobile">
+         <h2 class="detail-heading">Mobile app</h2>
+         ${buildPhoneGallery(mobileImages, `${title} mobile`)}
+       </section>`
     : "";
 
-  const linksHtml = [
-    href
-      ? `<a class="detail-link detail-link--demo" href="${href}" target="_blank" rel="noopener noreferrer">Live Demo</a>`
-      : `<span class="detail-link detail-link--demo detail-link--disabled">Live Demo</span>`,
-    github ? `<a class="detail-link detail-link--github" href="${github}" target="_blank" rel="noopener noreferrer">GitHub</a>` : "",
-  ].join("");
+  document.title = `${item.title} — ${data.site?.title ?? "Portfolio"}`;
+
+  const highlights = Array.isArray(item.highlights) && item.highlights.length
+    ? `<h2 class="detail-heading">What I did</h2>
+       <ul class="bullets">${item.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join("")}</ul>`
+    : "";
 
   container.innerHTML = `
-    <div class="detail-page">
-      <a href="index.html#projects" class="detail-back">← Back</a>
-      ${buildImageSection(images, title)}
-      <div class="detail-body">
+    <article class="container detail">
+      <a href="index.html#work" class="back-link">${icon("arrowLeft")} All projects</a>
+      <header class="detail-header">
+        ${item.badge ? `<span class="badge">${escapeHtml(item.badge)}</span>` : ""}
         <h1 class="detail-title">${title}</h1>
-        ${techHtml}
-        <p class="detail-description">${description}</p>
-        ${linksHtml ? `<div class="detail-links">${linksHtml}</div>` : ""}
+        <p class="detail-tagline">${escapeHtml(item.tagline ?? "")}</p>
+        <div class="detail-actions">
+          ${createActionLink(item.demolink, escapeHtml(item.demoLabel ?? "Live demo"), "external", "btn--primary", "Demo coming soon")}
+          ${createActionLink(item.github, "Source code", "github", "btn--ghost", escapeHtml(item.githubNote ?? "Source coming soon"))}
+        </div>
+      </header>
+      ${media}
+      ${mobileMedia}
+      <div class="detail-grid">
+        <div class="detail-main">
+          <h2 class="detail-heading">Overview</h2>
+          <p class="detail-text">${escapeHtml(item.description ?? "")}</p>
+          ${highlights}
+        </div>
+        <aside class="detail-aside">
+          <h2 class="detail-heading">Built with</h2>
+          ${createChips(item.tech)}
+        </aside>
       </div>
-    </div>
+      ${createPager(items, index)}
+    </article>
   `;
 
-  const carouselEl = container.querySelector(".detail-carousel");
-  if (carouselEl) initDetailCarousel(carouselEl);
+  const carousel = container.querySelector(".carousel");
+  if (carousel) initCarousel(carousel);
 }
 
-bootstrap().catch(console.error);
+bootstrap().catch((error) => console.error("Unable to render project.", error));
