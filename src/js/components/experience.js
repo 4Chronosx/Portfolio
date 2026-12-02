@@ -27,7 +27,7 @@ function createEducationCard(education) {
     <div class="side-card reveal">
       <div class="side-card-icon">${icon("graduation")}</div>
       <h3 class="side-card-title">${escapeHtml(education.school)}</h3>
-      <p class="side-card-sub">${escapeHtml(education.degree ?? "")} · ${escapeHtml(education.period ?? "")}</p>
+      <p class="side-card-sub">${[education.degree, education.period].filter(Boolean).map(escapeHtml).join(" · ")}</p>
       ${createBullets(education.highlights)}
     </div>
   `;

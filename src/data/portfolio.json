@@ -30,8 +30,8 @@
     "status": "Open to opportunities · Cebu, PH — open to relocation",
     "eyebrow": "Hi, I'm",
     "heading": "Christian James Bayadog",
-    "role": "Software Engineer · CS @ UP Cebu",
-    "pitch": "I build full-stack products end to end — from multi-tenant ERPs and on-device computer vision to AI-driven flood resilience tools.",
+    "role": "Full-Stack Software Engineer · Founder of Pulser",
+    "pitch": "I build and ship full-stack products end to end — from a multi-tenant ERP running in production to on-device computer vision and AI-driven flood resilience tools.",
     "resume": "",
     "ctas": [
       {
@@ -47,16 +47,16 @@
     ],
     "stats": [
       {
+        "value": "3",
+        "label": "Engineering roles"
+      },
+      {
+        "value": "Live",
+        "label": "Multi-tenant SaaS I founded"
+      },
+      {
         "value": "#1",
         "label": "PJDSC 2025 national champion"
-      },
-      {
-        "value": "2",
-        "label": "Engineering internships"
-      },
-      {
-        "value": "1.28",
-        "label": "GWA · DOST-SEI Scholar"
       }
     ]
   },
@@ -68,7 +68,7 @@
         "slug": "pulser",
         "title": "Pulser",
         "tagline": "A multi-tenant ERP for small Philippine businesses.",
-        "badge": "Personal Project",
+        "badge": "Founder · Live Product",
         "demolink": "https://pulsercloud.com",
         "github": "",
         "githubNote": "Private repository",
@@ -162,7 +162,7 @@
         "slug": "nextstop",
         "title": "NextStop",
         "tagline": "An AI travel planner that builds itineraries around your budget.",
-        "badge": "Coursework",
+        "badge": "AI Web App",
         "demolink": "https://next-stop-chi.vercel.app/",
         "github": "https://github.com/4Chronosx/NextStop",
         "images": [
@@ -192,6 +192,24 @@
     "heading": "Where I've worked",
     "items": [
       {
+        "company": "Pulser",
+        "role": "Founder & Lead Engineer",
+        "location": "Cebu City · Remote",
+        "period": "Jun 2026 – Present",
+        "highlights": [
+          "Founded and built Pulser, a multi-tenant ERP live at pulsercloud.com for small Philippine businesses.",
+          "Designed the system architecture, multi-tenant data model, and role-based access control end to end.",
+          "Shipped a Next.js operations console and a React Native employee portal on a shared Supabase/PostgreSQL backend, covering sales, purchasing, inventory, accounting, HR, payroll, and approvals.",
+          "Run test-driven development with CI/CD cloud deployment, plus agentic workflows built into the product."
+        ],
+        "tech": [
+          "Next.js",
+          "React Native",
+          "Supabase",
+          "PostgreSQL"
+        ]
+      },
+      {
         "company": "Fullscale Teams PH Inc.",
         "role": "Software Engineer Intern",
         "location": "Remote",
@@ -208,7 +226,7 @@
       },
       {
         "company": "Bayoa Analytics",
-        "role": "Student Intern",
+        "role": "Frontend Developer Intern",
         "location": "Cebu City",
         "period": "Oct 2024 – Dec 2024",
         "highlights": [
@@ -224,11 +242,10 @@
   "education": {
     "school": "University of the Philippines Cebu",
     "degree": "BS Computer Science",
-    "period": "Expected July 2027",
+    "period": "",
     "highlights": [
-      "GWA 1.2753 — Magna Cum Laude standing",
-      "University Scholar / President's Lister (2023 – 2025)",
-      "DOST-SEI Undergraduate Scholarship Grantee"
+      "GWA 1.2753 · University Scholar / President's Lister",
+      "DOST-SEI Scholarship Grantee"
     ]
   },
   "leadership": {
@@ -599,7 +616,7 @@
   "contact": {
     "eyebrow": "Contact",
     "heading": "Let's build something together.",
-    "subheading": "I'm open to internships, part-time, and new-grad software engineering roles. My inbox is always open.",
+    "subheading": "I'm open to full-time, part-time, and contract software engineering roles, remote or on-site. My inbox is always open.",
     "email": "christianjamezz5@gmail.com",
     "links": [
       {
